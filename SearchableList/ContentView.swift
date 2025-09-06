@@ -8,14 +8,21 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var searchText = ""
+    private let items = ["Some", "Items", "Inside", "This", "List"]
+    
+    private var filteredItems: [String] {
+        guard !searchText.isEmpty else { return items}
+        
+        return items.filter { $0.lowercased().contains(searchText.lowercased()) }
+    }
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        List(filteredItems, id: \.self) { item in
+            Text(item)
         }
-        .padding()
+        .listStyle(.inset)
+        .searchable(text: $searchText)
     }
 }
 
